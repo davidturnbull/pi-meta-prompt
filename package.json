@@ -1,0 +1,46 @@
+{
+  "name": "pi-meta-prompt",
+  "version": "0.1.0",
+  "description": "Pi extension that rewrites task descriptions into optimized prompts using customizable meta-prompts",
+  "author": "David Turnbull",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidturnbull/pi-meta-prompt.git"
+  },
+  "homepage": "https://github.com/davidturnbull/pi-meta-prompt#readme",
+  "bugs": {
+    "url": "https://github.com/davidturnbull/pi-meta-prompt/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "prompt-engineering",
+    "meta-prompt",
+    "ai",
+    "cli"
+  ],
+  "files": [
+    "index.ts",
+    "meta-prompts/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@mariozechner/clipboard": "*"
+  },
+  "devDependencies": {
+    "@mariozechner/pi-ai": "*",
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*",
+    "@types/node": "*",
+    "typescript": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
