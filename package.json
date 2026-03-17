@@ -1,6 +1,6 @@
 {
   "name": "pi-meta-prompt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pi extension that rewrites task descriptions into optimized prompts using customizable meta-prompts",
   "author": "David Turnbull",
   "license": "MIT",
@@ -24,10 +24,14 @@
   ],
   "files": [
     "index.ts",
+    "rewrite.ts",
     "meta-prompts/",
     "README.md",
     "CHANGELOG.md"
   ],
+  "scripts": {
+    "test": "node --test"
+  },
   "dependencies": {
     "@mariozechner/clipboard": "*"
   },

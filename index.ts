@@ -13,9 +13,10 @@
  *   <package>/meta-prompts/*.md     bundled (lowest priority)
  */
 
-import { complete } from "@mariozechner/pi-ai";
+import { completeSimple } from "@mariozechner/pi-ai";
 import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
 import { BorderedLoader, DynamicBorder, getAgentDir, getMarkdownTheme } from "@mariozechner/pi-coding-agent";
+import { extractRewriteText, getRewriteFailure, runRewriteCompletion } from "./rewrite.ts";
 import { setText as setClipboardText } from "@mariozechner/clipboard";
 import { Container, Markdown, type SelectItem, SelectList, Text } from "@mariozechner/pi-tui";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -217,18 +218,11 @@ export default function (pi: ExtensionAPI) {
 					.getApiKey(ctx.model!)
 					.then(async (apiKey) => {
 						try {
-							const response = await complete(
+							const response = await runRewriteCompletion(
 								ctx.model!,
-								{
-									messages: [
-										{
-											role: "user",
-											content: [{ type: "text", text: expandedBody }],
-											timestamp: Date.now(),
-										},
-									],
-								},
+								expandedBody,
 								{ apiKey, signal: loader.signal },
+								completeSimple,
 							);
 
 							if (response.stopReason === "aborted") {
@@ -236,20 +230,16 @@ export default function (pi: ExtensionAPI) {
 								return;
 							}
 
-							const text = response.content
-								.filter((c): c is { type: "text"; text: string } => c.type === "text")
-								.map((c) => c.text)
-								.join("\n");
-
-							if (!text) {
-								generationError = "Model returned an empty response";
+							const failure = getRewriteFailure(response);
+							if (failure) {
+								generationError = failure;
 								done(null);
 								return;
 							}
 
-							done(text);
+							done(extractRewriteText(response));
 						} catch (err) {
-							generationError = String(err);
+							generationError = err instanceof Error ? err.message : String(err);
 							done(null);
 						}
 					})
